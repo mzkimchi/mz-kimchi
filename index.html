@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7ed">
+  <meta name="description" content="MZ KIMCHI — a spicy little meme project with big community energy.">
+  <title>MZ KIMCHI — Spicy Memes. Big Energy.</title>
+  <style>
+    :root{--orange:#f45b2a;--tomato:#e83d25;--cream:#fff7ed;--peach:#ffe1c9;--ink:#2d211c;--muted:#806b60;--green:#83a94a;--yellow:#ffd36a;--white:#fff}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--cream);color:var(--ink);font-family:Nunito,ui-rounded,"Trebuchet MS",system-ui,sans-serif}
+    a{color:inherit;text-decoration:none} .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:1000;font-size:1.15rem;letter-spacing:.04em}
+    .brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:15px;background:#fff;box-shadow:0 4px 0 #f4c5a6;font-size:25px}
+    .navlinks{display:flex;gap:26px;align-items:center;font-weight:800;color:#6d5548;font-size:.94rem}
+    .navlinks a:hover{color:var(--orange)} .pill{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:var(--orange);color:#fff;padding:13px 20px;font-weight:900;box-shadow:0 5px 0 #c83c1d;transition:.15s;cursor:pointer}
+    .pill:hover{transform:translateY(-2px);box-shadow:0 7px 0 #c83c1d}
+    .hero{position:relative;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;padding:54px 0 72px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid #ffe0c8;border-radius:99px;padding:8px 13px;font-size:.78rem;font-weight:1000;color:#b64a2c;letter-spacing:.09em;text-transform:uppercase}
+    h1{font-size:clamp(3.2rem,7vw,6.2rem);line-height:.92;letter-spacing:-.07em;margin:22px 0 18px;font-weight:1000}
+    h1 span{color:var(--orange);display:block;text-shadow:3px 4px 0 #ffd8bd}
+    .lead{font-size:1.15rem;line-height:1.7;color:var(--muted);max-width:510px}
+    .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+    .secondary{display:inline-flex;align-items:center;padding:12px 18px;border:2px solid #f2cdb5;border-radius:99px;font-weight:900;background:#fff}
+    .hero-art{position:relative;display:grid;place-items:center;min-height:430px}
+    .blob{position:absolute;width:min(420px,90%);aspect-ratio:1;border-radius:44% 56% 57% 43%/48% 44% 56% 52%;background:#ffe2ca;transform:rotate(-8deg)}
+    .mascot{position:relative;width:min(390px,95%);filter:drop-shadow(0 18px 10px #9b583333);animation:bob 4s ease-in-out infinite}
+    @keyframes bob{50%{transform:translateY(-10px) rotate(1deg)}}
+    .spark{position:absolute;color:#f4b52e;font-size:2.2rem;font-weight:1000}.s1{top:8%;left:9%}.s2{right:5%;top:20%;font-size:1.7rem}.s3{bottom:9%;left:13%;font-size:1.5rem}
+    .float-tag{position:absolute;right:0;bottom:12%;background:#fff;border:2px solid #ffd6b7;padding:12px 16px;border-radius:18px;font-weight:1000;box-shadow:0 5px 0 #f3c6a5;transform:rotate(5deg)}
+    section{padding:68px 0}.section-head{text-align:center;max-width:650px;margin:0 auto 34px}.kicker{color:var(--orange);font-weight:1000;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}
+    h2{font-size:clamp(2.1rem,4vw,3.2rem);letter-spacing:-.05em;margin:10px 0 12px}.section-head p{color:var(--muted);line-height:1.7;margin:0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:#fff;border:2px solid #ffe3d0;border-radius:26px;padding:25px;box-shadow:0 7px 0 #f5d4bd}
+    .card-icon{width:54px;height:54px;display:grid;place-items:center;background:#fff0e4;border-radius:18px;font-size:1.8rem;margin-bottom:17px}
+    .card h3{margin:0 0 8px;font-size:1.2rem}.card p{margin:0;color:var(--muted);line-height:1.65}
+    .token-panel{background:#2e211c;color:#fff;border-radius:32px;padding:38px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;overflow:hidden;position:relative}
+    .token-panel:after{content:"🥬";position:absolute;font-size:14rem;right:-20px;bottom:-60px;opacity:.08;transform:rotate(-20deg)}
+    .token-panel p{color:#e8cfc1;line-height:1.7}.token-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;z-index:1}
+    .token-item{background:#49352c;border:1px solid #6a4a3c;border-radius:17px;padding:16px}.token-item small{display:block;color:#d9b9a7;margin-bottom:5px}.token-item strong{font-size:1.08rem}
+    .community{background:#ffe8d5;border-radius:32px;padding:42px;text-align:center}.community p{color:var(--muted);line-height:1.7;max-width:600px;margin:0 auto 22px}
+    footer{padding:30px 0 42px;color:#8a756a;font-size:.88rem}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center;border-top:1px solid #efd7c6;padding-top:22px}
+    .disclaimer{font-size:.78rem;line-height:1.6;max-width:680px}
+    @media(max-width:760px){.navlinks{display:none}.hero{grid-template-columns:1fr;text-align:center;padding-top:35px}.lead{margin:auto}.actions{justify-content:center}.hero-art{min-height:340px}.mascot{width:min(330px,90%)}.cards{grid-template-columns:1fr}.token-panel{grid-template-columns:1fr;padding:27px}.foot{flex-direction:column;text-align:center}.float-tag{right:4%}}
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="#"><span class="brand-mark">🥬</span> MZ KIMCHI</a>
+    <nav class="navlinks"><a href="#about">About</a><a href="#vibe">The Vibe</a><a href="#token">Token Info</a><a href="#community">Community</a></nav>
+    <a class="pill" href="#community">Join the fun ↗</a>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow">🌶️ A little spicy. A lot of fun.</div>
+        <h1>SPICY MEMES.<span>BIG ENERGY.</span></h1>
+        <p class="lead">Meet MZ KIMCHI — a cute, chaotic little corner of meme culture inspired by Korean kimchi, internet humor, and community creativity.</p>
+        <div class="actions"><a class="pill" href="#about">Meet the Kimchi ↓</a><a class="secondary" href="#community">Find our community</a></div>
+      </div>
+      <div class="hero-art" aria-label="Cute kimchi mascot illustration">
+        <div class="blob"></div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span>
+        <svg class="mascot" viewBox="0 0 420 430" role="img" aria-label="MZ Kimchi mascot holding a golden coin">
+          <defs><linearGradient id="leaf" x2="0" y2="1"><stop stop-color="#ff9b35"/><stop offset=".55" stop-color="#f34a22"/><stop offset="1" stop-color="#c92f1c"/></linearGradient><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff19a"/><stop offset=".5" stop-color="#ffc52e"/><stop offset="1" stop-color="#e99513"/></linearGradient></defs>
+          <ellipse cx="205" cy="397" rx="145" ry="17" fill="#eab39a"/>
+          <g stroke="#54271b" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M85 145 Q35 105 79 60 Q105 20 145 64 Q176 5 214 47 Q251 1 281 61 Q340 27 352 92 Q402 113 365 171 L348 310 Q337 378 211 381 Q82 379 70 310Z" fill="url(#leaf)"/>
+            <path d="M93 131 Q62 90 101 69 Q125 58 145 95 Q163 38 198 67 Q223 31 251 83 Q293 49 319 93 Q354 78 355 127" fill="none" stroke="#ffb64c" stroke-width="18"/>
+            <path d="M83 215 Q35 205 33 255 Q29 300 82 305 L112 277" fill="#f25b2d"/>
+            <path d="M311 268 Q359 236 380 274 Q397 311 352 331 L320 316" fill="#f25b2d"/>
+            <path d="M152 370 Q130 398 161 402 L194 402 Q212 395 197 375 M245 375 Q230 397 257 403 L289 401 Q309 390 284 369" fill="#e94324"/>
+          </g>
+          <path d="M93 162 Q210 105 339 157 L348 205 Q218 169 78 211Z" fill="#fff9ef" stroke="#54271b" stroke-width="8"/>
+          <text x="213" y="177" text-anchor="middle" font-size="28" font-weight="1000" fill="#30211b" font-family="Arial,sans-serif">MZ KIMCHI</text>
+          <g fill="#30211b"><ellipse cx="154" cy="249" rx="19" ry="27"/><path d="M245 253 Q266 225 286 247" fill="none" stroke="#30211b" stroke-width="10" stroke-linecap="round"/></g>
+          <circle cx="160" cy="239" r="7" fill="#fff"/><ellipse cx="127" cy="289" rx="24" ry="14" fill="#ff8b83"/><ellipse cx="286" cy="289" rx="24" ry="14" fill="#ff8b83"/>
+          <path d="M192 272 Q216 260 239 274 Q240 309 215 312 Q190 306 192 272" fill="#d82d2b" stroke="#54271b" stroke-width="7"/>
+          <g transform="translate(290 275) rotate(-12)"><circle cx="42" cy="42" r="66" fill="url(#gold)" stroke="#54271b" stroke-width="9"/><circle cx="42" cy="42" r="51" fill="none" stroke="#fff0a0" stroke-width="5"/><path d="M12 18 H72 L58 32 H0Z M0 42 H72 L58 56 H0Z M12 66 H72 L58 80 H0Z" fill="#3b3028" stroke="none"/></g>
+          <path d="M65 285 Q48 309 67 329 Q88 344 107 318" fill="none" stroke="#54271b" stroke-width="13" stroke-linecap="round"/>
+        </svg>
+        <div class="float-tag">100% KIMCHI ENERGY 💛</div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">Nice to meet you</div><h2>What is MZ KIMCHI?</h2><p>A meme project with a simple recipe: a lovable mascot, playful culture, and a community that enjoys making things together.</p></div>
+        <div class="cards">
+          <article class="card"><div class="card-icon">🥬</div><h3>The mascot</h3><p>Our little kimchi character brings the color, charm, and unmistakable spicy personality.</p></article>
+          <article class="card"><div class="card-icon">💬</div><h3>The memes</h3><p>Good vibes, silly moments, and creative community-made memes are always on the menu.</p></article>
+          <article class="card"><div class="card-icon">🧡</div><h3>The community</h3><p>MZ KIMCHI is about people coming together around a shared love of internet culture.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="vibe">
+      <div class="wrap">
+        <div class="section-head"><div class="kicker">Our recipe</div><h2>Keep it cute. Keep it spicy.</h2><p>No complicated promises — just a playful meme identity and room for the community to make it their own.</p></div>
+        <div class="cards">
+          <article class="card"><div class="card-icon">✨</div><h3>Stay playful</h3><p>Make, share, remix, and enjoy the memes.</p></article>
+          <article class="card"><div class="card-icon">🌶️</div><h3>Bring the flavor</h3><p>Celebrate the bold colors and fun spirit of kimchi culture.</p></article>
+          <article class="card"><div class="card-icon">🤝</div><h3>Be kind</h3><p>Build a welcoming space. No hype or pressure required.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="token">
+      <div class="wrap token-panel">
+        <div><div class="kicker" style="color:#ffc66b">Token information</div><h2>All the details.<br>None of the guesswork.</h2><p>Official token details will be published here once confirmed. Always verify the contract address through the project's official channels before interacting with any token.</p></div>
+        <div class="token-list">
+          <div class="token-item"><small>Network</small><strong>To be announced</strong></div>
+          <div class="token-item"><small>Token ticker</small><strong>To be announced</strong></div>
+          <div class="token-item"><small>Contract address</small><strong>Not published</strong></div>
+          <div class="token-item"><small>Token supply</small><strong>To be announced</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="community">
+      <div class="wrap community"><div class="kicker">Come hang out</div><h2>Join the MZ KIMCHI community 🧡</h2><p>Follow the project, share your favorite memes, and help shape the fun. Official social links will appear here when they're ready.</p><a class="pill" href="mailto:hello@mzkimchi.example?subject=MZ%20KIMCHI%20community">Get in touch ↗</a></div>
+    </section>
+  </main>
+  <footer><div class="wrap foot"><a class="brand" href="#"><span class="brand-mark">🥬</span> MZ KIMCHI</a><div class="disclaimer">MZ KIMCHI is a meme project. This website is for entertainment and informational purposes only and is not financial advice or an offer to buy or sell any asset. Crypto assets are risky; do your own research.</div><span>© <span id="year"></span> MZ KIMCHI</span></div></footer>
+  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
